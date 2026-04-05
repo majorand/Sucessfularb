@@ -1,0 +1,367 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   ARBX — Futuristic Trading Terminal Stylesheet
+   Black background, crisp alignment, refined professional aesthetic
+   ═══════════════════════════════════════��═══════════════════════════════════ */
+
+/* ── Base ────────────────────────────────────────────────────────────────── */
+Screen {
+    background: #000000;
+    color: #c0c8d0;
+}
+
+/* ── Header bar ─────────────────────────────────────────────────────────── */
+#header {
+    background: #050a10;
+    color: #4fc3f7;
+    height: 1;
+    border-bottom: solid #1a2a3a;
+    padding: 0 1;
+}
+
+#header-left {
+    content-align: left middle;
+    width: 1fr;
+}
+
+#header-right {
+    content-align: right middle;
+    width: 1fr;
+}
+
+.header-brand {
+    color: #00e5ff;
+    text-style: bold;
+}
+
+.header-mode-paper {
+    color: #ffd54f;
+    text-style: bold;
+}
+
+.header-mode-live {
+    color: #ef5350;
+    text-style: bold;
+}
+
+.header-mode-scan {
+    color: #66bb6a;
+}
+
+/* ── Risk state badges ──────────────────────────────────────────────────── */
+.risk-green {
+    color: #66bb6a;
+    text-style: bold;
+}
+
+.risk-caution {
+    color: #ffd54f;
+    text-style: bold;
+}
+
+.risk-danger {
+    color: #ff7043;
+    text-style: bold;
+}
+
+.risk-halted {
+    color: #ef5350;
+    background: #3e0000;
+    text-style: bold;
+}
+
+/* ── Panel containers ────────────────────────────────────────────────────── */
+.panel {
+    background: #040810;
+    border: solid #1a2a3a;
+    padding: 0 1;
+}
+
+.panel-title {
+    color: #4fc3f7;
+    text-style: bold;
+    background: #060d18;
+    padding: 0 1;
+    border-bottom: solid #1a2a3a;
+    height: 1;
+}
+
+/* ── Venue health indicators ─────────────────────────────────────────────── */
+.venue-ok {
+    color: #66bb6a;
+}
+
+.venue-degraded {
+    color: #ffd54f;
+}
+
+.venue-disconnected {
+    color: #ef5350;
+}
+
+.venue-stale {
+    color: #ff7043;
+}
+
+/* ── Opportunity table ───────────────────────────────────────────────────── */
+DataTable {
+    background: #000000;
+    color: #c0c8d0;
+    border: none;
+}
+
+DataTable > .datatable--header {
+    background: #060d18;
+    color: #4fc3f7;
+    text-style: bold;
+}
+
+DataTable > .datatable--cursor {
+    background: #0a1a2a;
+    color: #e0e8f0;
+}
+
+DataTable > .datatable--even-row {
+    background: #010508;
+}
+
+DataTable > .datatable--odd-row {
+    background: #000000;
+}
+
+/* ── Edge coloring ───────────────────────────────────────────────────────── */
+.edge-excellent {
+    color: #00e5ff;
+    text-style: bold;
+}
+
+.edge-good {
+    color: #66bb6a;
+}
+
+.edge-marginal {
+    color: #ffd54f;
+}
+
+.edge-poor {
+    color: #ff7043;
+}
+
+/* ── P&L coloring ────────────────────────────────────────────────────────── */
+.pnl-positive {
+    color: #66bb6a;
+    text-style: bold;
+}
+
+.pnl-negative {
+    color: #ef5350;
+    text-style: bold;
+}
+
+.pnl-neutral {
+    color: #90a4ae;
+}
+
+/* ── Strategy badges ─────────────────────────────────────────────────────── */
+.strategy-direct-binary {
+    color: #00e5ff;
+}
+
+.strategy-synthetic-inversion {
+    color: #ce93d8;
+}
+
+.strategy-cross-venue {
+    color: #ffcc02;
+}
+
+.strategy-stale-quote {
+    color: #ff8a65;
+}
+
+/* ── Opportunity class badges ────────────────────────────────────────────── */
+.opp-executable {
+    color: #00e5ff;
+    text-style: bold;
+}
+
+.opp-theoretical {
+    color: #80cbc4;
+}
+
+.opp-paper-only {
+    color: #90a4ae;
+}
+
+.opp-ambiguous {
+    color: #ff8a65;
+}
+
+.opp-too-risky {
+    color: #ef5350;
+}
+
+/* ── Order book depth ────────────────────────────────────────────────────── */
+.book-bid {
+    color: #66bb6a;
+}
+
+.book-ask {
+    color: #ef5350;
+}
+
+.book-mid {
+    color: #4fc3f7;
+    text-style: bold;
+}
+
+.book-spread {
+    color: #90a4ae;
+}
+
+/* ── Status bar ─────────────────────────────────────────────────────────── */
+#statusbar {
+    background: #050a10;
+    color: #4fc3f7;
+    height: 1;
+    border-top: solid #1a2a3a;
+    padding: 0 1;
+    dock: bottom;
+}
+
+/* ── Alert/notification bar ──────────────────────────────────────────────── */
+#alert-bar {
+    background: #1a0a00;
+    color: #ff8a65;
+    height: 1;
+    padding: 0 1;
+    display: none;
+}
+
+#alert-bar.visible {
+    display: block;
+}
+
+/* ── Quote age visualization ─────────────────────────────────────────────── */
+.quote-fresh {
+    color: #66bb6a;
+}
+
+.quote-aging {
+    color: #ffd54f;
+}
+
+.quote-stale {
+    color: #ef5350;
+}
+
+/* ── Separator lines ───────────────────────────────────────────────────��─── */
+.separator {
+    color: #1a2a3a;
+}
+
+/* ── Numeric display ─────────────────────────────────────────────────────── */
+.mono {
+    text-style: none;
+}
+
+.dim {
+    color: #445566;
+}
+
+/* ── Execution status ────────────────────────────────────────────────────── */
+.exec-pending {
+    color: #ffd54f;
+}
+
+.exec-filling {
+    color: #4fc3f7;
+}
+
+.exec-hedging {
+    color: #ce93d8;
+}
+
+.exec-complete {
+    color: #66bb6a;
+}
+
+.exec-failed {
+    color: #ef5350;
+}
+
+.exec-partial {
+    color: #ff8a65;
+}
+
+/* ── Tab bar ─────────────────────────────────────────────────────���───────── */
+Tabs {
+    background: #050a10;
+    border-bottom: solid #1a2a3a;
+}
+
+Tab {
+    color: #546e7a;
+    padding: 0 2;
+}
+
+Tab.-active {
+    color: #4fc3f7;
+    background: #040810;
+    border-top: solid #4fc3f7;
+}
+
+/* ── Scrollbars ──────────────────────────────────────────────────────────── */
+ScrollBar {
+    background: #050a10;
+}
+
+ScrollBar > .scrollbar--thumb {
+    background: #1a2a3a;
+}
+
+/* ── Input ─────────────────────────────��─────────────────────────────────── */
+Input {
+    background: #040810;
+    color: #e0e8f0;
+    border: solid #1a2a3a;
+}
+
+Input:focus {
+    border: solid #4fc3f7;
+}
+
+/* ── Buttons ──────────────────────────────���───────────────────────────────�� */
+Button {
+    background: #060d18;
+    color: #4fc3f7;
+    border: solid #1a2a3a;
+}
+
+Button:hover {
+    background: #0a1a2a;
+    border: solid #4fc3f7;
+}
+
+Button.danger {
+    color: #ef5350;
+    border: solid #3e0000;
+}
+
+/* ── Blinking indicators (used sparingly) ────────────────────────────────── */
+.blink-alert {
+    text-style: blink;
+    color: #ef5350;
+}
+
+/* ── Health bar ──────────────────────────────────────────────────────────── */
+ProgressBar {
+    background: #050a10;
+}
+
+ProgressBar > .bar--bar {
+    color: #66bb6a;
+}
+
+ProgressBar > .bar--complete {
+    color: #66bb6a;
+}
