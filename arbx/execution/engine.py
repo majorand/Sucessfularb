@@ -179,7 +179,10 @@ class ExecutionEngine:
             is_paper=is_paper,
         )
 
+        capital_first = Dollars(first_order.price * first_order.size)
+        self.risk.record_order_placed(capital_first, first_order.venue, str(opp.pair_id))
         first_fill = await self._place_order(first_order)
+        self.risk.record_order_complete(capital_first, first_order.venue, str(opp.pair_id))
 
         if first_fill.status == OrderStatus.REJECTED:
             log.warning("first_leg_rejected", extra={"order_id": first_order.order_id})
@@ -206,6 +209,8 @@ class ExecutionEngine:
         )
 
         # Place hedge with timeout
+        capital_hedge = Dollars(hedge_order.price * hedge_order.size)
+        self.risk.record_order_placed(capital_hedge, hedge_order.venue, str(opp.pair_id))
         try:
             hedge_fill = await asyncio.wait_for(
                 self._place_order(hedge_order),
@@ -221,12 +226,15 @@ class ExecutionEngine:
             )
             hedge_fill = hedge_order
             hedge_fill.status = OrderStatus.EXPIRED
-
-        # Clear unmatched notional
-        self.risk.record_unmatched_notional(Dollars(0.0))
+        finally:
+            self.risk.record_order_complete(capital_hedge, hedge_order.venue, str(opp.pair_id))
 
         # ── Handle partial/failed hedge ────────────────────────────────────────
         hedge_filled = hedge_fill.filled_size if hedge_fill else 0.0
+
+        # Update unmatched notional to reflect actual residual exposure
+        residual_notional = Dollars(max(0.0, filled_size - hedge_filled) * float(opp.buy_price))
+        self.risk.record_unmatched_notional(residual_notional)
 
         if hedge_filled < filled_size * 0.9:  # Less than 90% hedge
             log.warning(

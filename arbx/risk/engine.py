@@ -160,8 +160,8 @@ class RiskEngine:
                 f"total_exposure: {projected_total:.2f} > {self.config.max_total_exposure:.2f}"
             )
 
-        # Hard limit: drawdown
-        if abs(self._daily_realized_pnl) > self.config.max_daily_drawdown:
+        # Hard limit: drawdown (only negative P&L counts as drawdown)
+        if self._daily_realized_pnl < -self.config.max_daily_drawdown:
             rejections.append(
                 f"daily_drawdown: {self._daily_realized_pnl:.2f} > {self.config.max_daily_drawdown:.2f}"
             )
@@ -275,7 +275,7 @@ class RiskEngine:
         # Compute thresholds
         capital_utilization = self._daily_capital_deployed / max(self.config.max_daily_capital, 1)
         exposure_utilization = self._total_exposure / max(self.config.max_total_exposure, 1)
-        drawdown_utilization = abs(self._daily_realized_pnl) / max(self.config.max_daily_drawdown, 1)
+        drawdown_utilization = max(0.0, -self._daily_realized_pnl) / max(self.config.max_daily_drawdown, 1)
 
         max_utilization = max(capital_utilization, exposure_utilization, drawdown_utilization)
 
