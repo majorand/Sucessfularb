@@ -1,0 +1,79 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "arbx"
+version = "0.1.0"
+description = "Ultra-low-latency sports prediction market arbitrage engine"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # Async runtime
+    "uvloop>=0.19.0",
+    # HTTP + WebSocket
+    "aiohttp>=3.9.0",
+    "websockets>=12.0",
+    # Fast JSON
+    "orjson>=3.9.0",
+    # Data validation
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    # CLI
+    "typer>=0.9.0",
+    "click>=8.1.0",
+    # Terminal UI
+    "textual>=0.47.0",
+    "rich>=13.7.0",
+    # Structured logging
+    "structlog>=24.1.0",
+    # Quantitative
+    "numpy>=1.26.0",
+    # Storage
+    "aiosqlite>=0.19.0",
+    # Config
+    "tomli>=2.0.0; python_version < '3.11'",
+    "python-dotenv>=1.0.0",
+    # Utilities
+    "python-dateutil>=2.8.0",
+    "pytz>=2023.3",
+    "rapidfuzz>=3.5.0",
+    "httpx>=0.25.0",
+    "tenacity>=8.2.0",
+    "cachetools>=5.3.0",
+    "sortedcontainers>=2.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-mock>=3.12.0",
+    "aioresponses>=0.7.6",
+    "freezegun>=1.4.0",
+    "hypothesis>=6.92.0",
+    "coverage>=7.4.0",
+    "ruff>=0.1.0",
+    "mypy>=1.8.0",
+]
+
+[project.scripts]
+arbx = "arbx.cli.main:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["arbx"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true

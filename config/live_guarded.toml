@@ -1,0 +1,33 @@
+# ARBX Live Trading Configuration
+# DANGER: This profile enables real order placement.
+# Requires ARBX_LIVE_ARMED=I_UNDERSTAND_LIVE_TRADING_RISKS
+
+[execution]
+mode = "live_guarded"
+enable_direct_binary = true
+enable_synthetic_inversion = true
+enable_cross_venue_directional = false  # Disable directional in live mode
+enable_stale_quote = false
+aggressive_first_leg = true
+passive_second_leg = false
+max_slippage_tolerance_bps = 10.0
+order_timeout_ms = 3000
+hedge_window_ms = 1500
+
+[risk]
+# Conservative live limits — adjust carefully
+min_edge_bps = 50.0        # Higher threshold for live execution
+min_confidence = 0.95      # Higher confidence required
+max_quote_age_ms = 2000    # Tighter freshness requirement
+max_capital_per_trade = 50.0
+max_daily_capital = 500.0
+max_total_exposure = 500.0
+max_simultaneous_positions = 5
+max_live_orders = 3
+min_liquidity_contracts = 25.0
+max_daily_drawdown = 100.0
+max_consecutive_rejections = 3
+
+[logging]
+log_level = "DEBUG"
+log_json = true   # Machine-readable logs for live trading

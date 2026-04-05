@@ -1,0 +1,50 @@
+# ARBX Default Configuration
+# All values here are defaults. Override via environment variables or profile files.
+
+[execution]
+mode = "paper"
+enable_direct_binary = true
+enable_synthetic_inversion = true
+enable_cross_venue_directional = true
+enable_stale_quote = false
+enable_line_discrepancy = true
+enable_depth_sensitive = true
+aggressive_first_leg = true
+passive_second_leg = false
+max_slippage_tolerance_bps = 15.0
+order_timeout_ms = 5000
+hedge_window_ms = 2000
+
+[risk]
+min_edge_bps = 25.0
+min_confidence = 0.85
+max_quote_age_ms = 5000
+max_capital_per_trade = 100.0
+max_daily_capital = 1000.0
+max_exposure_per_event = 250.0
+max_total_exposure = 2000.0
+max_venue_exposure = 1000.0
+max_unmatched_leg_notional = 50.0
+max_estimated_hedge_loss = 20.0
+max_simultaneous_positions = 20
+max_live_orders = 10
+min_liquidity_contracts = 10.0
+max_adapter_error_rate_1m = 10
+max_daily_drawdown = 200.0
+max_consecutive_rejections = 5
+
+[performance]
+polling_interval_ms = 500
+ui_refresh_ms = 250
+opportunity_window_ms = 10000
+max_orderbook_depth = 10
+market_data_queue_size = 10000
+norm_events_queue_size = 5000
+opportunity_queue_size = 1000
+
+[logging]
+log_level = "INFO"
+log_json = false
+log_dir = "./data/logs"
+max_log_size_mb = 100
+log_backup_count = 10

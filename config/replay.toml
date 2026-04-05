@@ -1,0 +1,19 @@
+# ARBX Replay / Research Configuration
+
+[execution]
+mode = "scan_only"
+enable_direct_binary = true
+enable_synthetic_inversion = true
+enable_cross_venue_directional = true
+enable_stale_quote = true  # Enable in research mode
+
+[risk]
+min_edge_bps = 5.0         # Lower threshold for research (capture marginal signals)
+min_confidence = 0.70      # Lower confidence threshold for research
+max_quote_age_ms = 60000   # Very stale OK for replay
+max_capital_per_trade = 10000.0
+max_daily_capital = 1000000.0
+
+[logging]
+log_level = "DEBUG"
+log_json = false
